@@ -2,9 +2,11 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { AppCard } from '../components/AppCard';
+import { FeaturedSpotlight } from '../components/FeaturedSpotlight';
 import { GlassSelect } from '../components/GlassSelect';
 import { ErrorState } from '../components/StateViews';
 import { LibraryProvider, useLibrary } from '../context/LibraryContext';
+import { ToastProvider } from '../context/ToastContext';
 import type { PublicApplicationSummary } from '../types/api';
 import { formatFileSize, getAppAvailabilityLabel } from '../utils/format';
 
@@ -182,5 +184,59 @@ describe('GlassSelect', () => {
     expect(listbox).toHaveClass('rounded-2xl');
     fireEvent.click(screen.getByRole('option', { name: 'Android Apps' }));
     expect(onChange).toHaveBeenCalledWith('android-apps');
+  });
+});
+
+describe('FeaturedSpotlight', () => {
+  it('renders multiple featured apps with switcher pills and next/prev navigation', () => {
+    const apps: PublicApplicationSummary[] = [
+      {
+        id: 'a1',
+        name: 'Smart Sleep Timer',
+        slug: 'smart-sleep-timer',
+        shortDescription: 'Offline-first Android sleep timer.',
+        tags: ['android'],
+        supportedPlatforms: ['ANDROID'],
+        applicationType: 'ANDROID_APPLICATION',
+        featured: true,
+        androidDownloadAvailable: true,
+        windowsDownloadAvailable: false,
+        otherDownloadAvailable: false,
+        totalDownloads: 0,
+        currentPublishedVersion: '1.0.0',
+      },
+      {
+        id: 'a2',
+        name: 'RailTrack India',
+        slug: 'railway-tracking',
+        shortDescription: 'Live Indian Railways & Metro companion.',
+        tags: ['railways', 'metro'],
+        supportedPlatforms: ['ANDROID', 'WEB'],
+        applicationType: 'FULL_STACK_APPLICATION',
+        featured: true,
+        androidDownloadAvailable: true,
+        windowsDownloadAvailable: false,
+        otherDownloadAvailable: false,
+        totalDownloads: 0,
+        lastDeploymentStatus: 'SUCCESS',
+      },
+    ];
+
+    render(
+      <MemoryRouter>
+        <ToastProvider>
+          <LibraryProvider>
+            <FeaturedSpotlight apps={apps} />
+          </LibraryProvider>
+        </ToastProvider>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('1 / 2')).toBeInTheDocument();
+    expect(screen.getAllByText('Smart Sleep Timer').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('RailTrack India').length).toBeGreaterThanOrEqual(1);
+
+    fireEvent.click(screen.getByRole('button', { name: /next featured application/i }));
+    expect(screen.getByText('2 / 2')).toBeInTheDocument();
   });
 });

@@ -1,29 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowRight,
-  ArrowUpRight,
-  Bookmark,
-  BookmarkCheck,
-  CheckCircle2,
   Clock,
   FolderOpen,
   Layers,
 } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { publicApi } from '../api/publicApi';
 import { AppCard } from '../components/AppCard';
-import { AppIcon } from '../components/AppIcon';
-import { PlatformBadges } from '../components/PlatformBadges';
+import { FeaturedSpotlight } from '../components/FeaturedSpotlight';
 import { SeoHead } from '../components/SeoHead';
 import { EmptyState, ErrorState, LoadingSkeletonGrid } from '../components/StateViews';
-import { useLibrary } from '../context/LibraryContext';
-import { useToast } from '../context/ToastContext';
-import { formatAppTypeLabel, formatDate, getAppAvailabilityLabel } from '../utils/format';
+import { formatAppTypeLabel, formatDate } from '../utils/format';
 
 export default function HomePage() {
-  const navigate = useNavigate();
-  const { isSaved, toggleApp } = useLibrary();
-  const toast = useToast();
 
   const featuredQuery = useQuery({
     queryKey: ['public', 'featured'],
@@ -45,7 +35,8 @@ export default function HomePage() {
     queryFn: () => publicApi.listAllUpdates(),
   });
 
-  const featuredApp = featuredQuery.data?.[0];
+  const featuredApps = featuredQuery.data ?? [];
+  const hasFeatured = featuredApps.length > 0;
   const recommendedApps = appsQuery.data?.content ?? [];
   const activeCategories = (categoriesQuery.data ?? []).filter((c) => c.publishedAppCount > 0);
   const recentUpdates = (updatesQuery.data ?? [])
@@ -67,133 +58,14 @@ export default function HomePage() {
         path="/"
       />
 
-      {/* Featured Application Spotlight (only when backend has a featured app) */}
-      {featuredApp && (
-        <section aria-labelledby="featured-heading">
-          <div className="mb-3 flex items-center justify-between">
-            <h1
-              id="featured-heading"
-              className="text-xs font-semibold uppercase tracking-wider text-cyan-700 dark:text-cyan-300"
-            >
-              Featured Application
-            </h1>
-          </div>
-
-          <div
-            onClick={() => navigate(`/apps/${featuredApp.slug}`)}
-            className="glass-panel-strong relative cursor-pointer overflow-hidden rounded-3xl p-6 transition-transform duration-200 hover:-translate-y-0.5 sm:p-8"
-          >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-gradient-to-br from-cyan-400/25 via-indigo-500/20 to-fuchsia-500/20 blur-3xl"
-            />
-            <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-                <AppIcon name={featuredApp.name} iconUrl={featuredApp.iconUrl} size="xl" />
-                <div className="max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <Link
-                      to={`/apps/${featuredApp.slug}`}
-                      className="text-2xl font-bold tracking-tight text-[var(--text-primary)] hover:text-cyan-700 dark:hover:text-cyan-300 sm:text-3xl"
-                    >
-                      {featuredApp.name}
-                    </Link>
-                    {featuredApp.currentPublishedVersion && (
-                      <span className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-cyan-800 dark:text-cyan-200">
-                        v{featuredApp.currentPublishedVersion}
-                      </span>
-                    )}
-                    {featuredApp.lastDeploymentStatus === 'SUCCESS' && (
-                      <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        Live Deployment
-                      </span>
-                    )}
-                  </div>
-
-                  <p className="mt-1 text-sm font-medium text-[var(--text-muted)]">
-                    {featuredApp.categoryName ?? formatAppTypeLabel(featuredApp.applicationType)} ·{' '}
-                    {getAppAvailabilityLabel(featuredApp)}
-                  </p>
-
-                  {featuredApp.shortDescription && (
-                    <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-                      {featuredApp.shortDescription}
-                    </p>
-                  )}
-
-                  <div className="mt-4">
-                    <PlatformBadges platforms={featuredApp.supportedPlatforms} />
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 lg:shrink-0">
-                <Link
-                  to={`/apps/${featuredApp.slug}`}
-                  onClick={(e) => e.stopPropagation()}
-                  className="liquid-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
-                >
-                  View Application
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-
-                {featuredApp.productionWebsiteUrl && (
-                  <a
-                    href={featuredApp.productionWebsiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="liquid-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold"
-                  >
-                    Open Website
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                )}
-
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    const alreadySaved = isSaved(featuredApp.slug);
-                    toggleApp({
-                      slug: featuredApp.slug,
-                      name: featuredApp.name,
-                      iconUrl: featuredApp.iconUrl,
-                      categoryName: featuredApp.categoryName,
-                      applicationType: featuredApp.applicationType,
-                      supportedPlatforms: featuredApp.supportedPlatforms,
-                    });
-                    toast.success(
-                      alreadySaved ? 'Removed from Library' : 'Saved to Library',
-                      featuredApp.name
-                    );
-                  }}
-                  className="liquid-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-medium"
-                >
-                  {isSaved(featuredApp.slug) ? (
-                    <>
-                      <BookmarkCheck className="h-4 w-4 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
-                      Saved
-                    </>
-                  ) : (
-                    <>
-                      <Bookmark className="h-4 w-4" aria-hidden="true" />
-                      Save
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
+      {/* Featured Applications Auto-Scroll Spotlight */}
+      <FeaturedSpotlight apps={featuredApps} />
 
       {/* Recommended Applications */}
       <section aria-labelledby="recommended-heading">
         <div className="mb-5 flex items-end justify-between gap-4">
           <div>
-            {!featuredApp ? (
+            {!hasFeatured ? (
               <h1 id="recommended-heading" className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
                 Applications
               </h1>
