@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, Layers } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { publicApi } from '../api/publicApi';
 import { AppCard } from '../components/AppCard';
@@ -89,31 +89,6 @@ export default function HomePage() {
             ))}
           </div>
         )}
-      </section>
-
-      {/* Browse All Catalog CTA */}
-      <section className="glass-panel flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
-        <div className="flex items-start gap-3.5">
-          <div className="rounded-xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/25 p-2.5 text-cyan-700 dark:text-cyan-300">
-            <Layers className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div>
-            <h2 className="text-base font-semibold text-[var(--text-primary)]">
-              Explore the complete Ashrith_Store catalog
-            </h2>
-            <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
-              Filter by platform, application type, or category to find specific tools and releases.
-            </p>
-          </div>
-        </div>
-
-        <Link
-          to="/explore"
-          className="liquid-btn-primary inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold"
-        >
-          Browse All Applications
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
       </section>
     </div>
   );

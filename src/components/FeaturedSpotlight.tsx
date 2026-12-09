@@ -301,39 +301,30 @@ export function FeaturedSpotlight({ apps }: { apps: PublicApplicationSummary[] }
           })}
         </div>
 
-        {/* Interactive Featured App Switcher Strip with Mini Icons & Summaries */}
+        {/* Minimal Carousel Pagination Dots */}
         {count > 1 && (
-          <div className="flex gap-2.5 overflow-x-auto border-t border-[var(--border-edge)] bg-[var(--bg-subtle)] px-4 py-3 sm:px-6">
+          <div
+            role="tablist"
+            aria-label="Featured application slides"
+            className="flex items-center justify-center gap-2 pb-5 pt-1"
+          >
             {apps.map((item, idx) => {
               const active = idx === safeIndex;
               return (
                 <button
                   key={item.id}
                   type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-label={`Show featured application ${idx + 1}: ${item.name}`}
+                  title={item.name}
                   onClick={() => setActiveIndex(idx)}
-                  aria-current={active ? 'true' : undefined}
-                  className={`group flex min-w-[200px] max-w-[270px] shrink-0 items-center gap-2.5 rounded-2xl border px-3 py-2 text-left transition-all ${
+                  className={`h-2 rounded-full transition-all duration-300 ${
                     active
-                      ? 'border-cyan-500/45 bg-[var(--bg-surface-strong)] shadow-sm ring-1 ring-cyan-500/25 dark:border-white/25 dark:bg-white/10 dark:ring-white/15'
-                      : 'border-transparent hover:border-[var(--border-edge)] hover:bg-[var(--bg-surface)]'
+                      ? 'w-7 bg-gradient-to-r from-cyan-400 via-indigo-500 to-fuchsia-500 shadow-sm shadow-cyan-500/30'
+                      : 'w-2 bg-slate-400/45 hover:bg-cyan-500/70 dark:bg-white/20 dark:hover:bg-white/50'
                   }`}
-                >
-                  <AppIcon name={item.name} iconUrl={item.iconUrl} size="sm" />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5">
-                      <span
-                        className={`truncate text-xs font-semibold ${
-                          active ? 'text-cyan-700 dark:text-white' : 'text-[var(--text-primary)]'
-                        }`}
-                      >
-                        {item.name}
-                      </span>
-                    </div>
-                    <p className="truncate text-[11px] text-[var(--text-muted)]">
-                      {item.shortDescription || item.categoryName || formatAppTypeLabel(item.applicationType)}
-                    </p>
-                  </div>
-                </button>
+                />
               );
             })}
           </div>

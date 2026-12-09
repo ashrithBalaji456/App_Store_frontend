@@ -238,5 +238,8 @@ describe('FeaturedSpotlight', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /next featured application/i }));
     expect(screen.getByText('2 / 2')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: /show featured application 1/i }));
+    expect(screen.getByText('1 / 2')).toBeInTheDocument();
   });
 });
