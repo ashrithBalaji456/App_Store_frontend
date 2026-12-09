@@ -411,7 +411,7 @@ export default function AppDetailPage() {
                           Open the downloaded APK from your browser or Files app. If prompted, allow your browser or file manager to <strong>Install unknown apps</strong> in Android Settings.
                         </li>
                         <li>
-                          Android may display a standard Google Play Protect prompt for apps distributed outside Google Play; review permissions before confirming installation.
+                          Android may display a Google Play Protect prompt for apps outside Google Play. If Play Protect blocks browser/file-manager sideloading due to Notification Access or a debug-signed APK, developer builds can be installed over USB using <code className="rounded bg-[var(--bg-subtle)] px-1 py-0.5 font-mono text-[11px]">adb install app.apk</code>, or only proceed with trusted builds you verified yourself.
                         </li>
                       </ol>
                     )}
