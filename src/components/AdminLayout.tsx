@@ -12,6 +12,7 @@ import { Link, Navigate, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
+import { ConstellationBackground } from './ConstellationBackground';
 
 export function AdminLayout() {
   const { admin, isAuthenticated, isLoading, logout } = useAuth();
@@ -46,8 +47,9 @@ export function AdminLayout() {
 
   return (
     <div className="liquid-canvas flex min-h-screen flex-col text-[var(--text-primary)]">
+      <ConstellationBackground />
       <header className="glass-panel-strong sticky top-0 z-40 rounded-none border-x-0 border-t-0">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-[1680px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-6">
             <Link to="/admin" className="flex items-center gap-2 text-base font-bold tracking-tight">
               <span className="bg-gradient-to-r from-cyan-600 via-indigo-600 to-fuchsia-600 bg-clip-text text-transparent dark:from-cyan-300 dark:via-indigo-300 dark:to-fuchsia-300">
@@ -125,7 +127,7 @@ export function AdminLayout() {
         </nav>
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <main className="relative z-10 mx-auto w-full max-w-[1680px] flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <Outlet />
       </main>
     </div>

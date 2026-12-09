@@ -14,6 +14,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLibrary } from '../context/LibraryContext';
 import { useTheme } from '../context/ThemeContext';
+import { ConstellationBackground } from './ConstellationBackground';
 
 const APP_NAME = (import.meta.env.VITE_APP_NAME as string | undefined) ?? 'Ashrith_Store';
 
@@ -47,9 +48,11 @@ export function StoreLayout() {
 
   return (
     <div className="liquid-canvas flex min-h-screen flex-col text-[var(--text-primary)]">
+      <ConstellationBackground />
+
       {/* Top Editorial Motion Floating Navigation */}
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
-        <div className="glass-panel-strong mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 rounded-full px-3.5 shadow-lg shadow-black/15 dark:shadow-black/50 sm:px-5">
+        <div className="glass-panel-strong mx-auto flex h-14 max-w-[1680px] items-center justify-between gap-3 rounded-full px-3.5 shadow-lg shadow-black/15 dark:shadow-black/50 sm:px-5">
           <div className="flex items-center gap-5">
             <Link to="/" className="group flex items-center gap-2.5 focus-visible:rounded-lg">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 via-indigo-600 to-fuchsia-600 shadow-md shadow-indigo-500/30 transition-transform group-hover:scale-105">
@@ -142,7 +145,7 @@ export function StoreLayout() {
 
         {/* Mobile Expandable Search */}
         {mobileSearchOpen && (
-          <div className="glass-panel-strong mx-auto mt-2 max-w-7xl rounded-2xl px-3.5 py-2.5 shadow-lg sm:hidden">
+          <div className="glass-panel-strong mx-auto mt-2 max-w-[1680px] rounded-2xl px-3.5 py-2.5 shadow-lg sm:hidden">
             <form onSubmit={handleSearchSubmit} className="flex gap-2">
               <input
                 type="search"
@@ -165,13 +168,13 @@ export function StoreLayout() {
       </header>
 
       {/* Page Content */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 pb-24 sm:px-6 sm:py-8 md:pb-12 lg:px-8">
+      <main className="relative z-10 mx-auto w-full max-w-[1680px] flex-1 px-4 py-6 pb-24 sm:px-6 sm:py-8 md:pb-12 lg:px-8">
         <Outlet />
       </main>
 
       {/* Desktop Footer */}
-      <footer className="glass-panel hidden rounded-none border-x-0 border-b-0 md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-5 text-xs text-[var(--text-muted)] sm:px-6 lg:px-8">
+      <footer className="glass-panel relative z-10 hidden rounded-none border-x-0 border-b-0 md:block">
+        <div className="mx-auto flex max-w-[1680px] items-center justify-between px-4 py-5 text-xs text-[var(--text-muted)] sm:px-6 lg:px-8">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-[var(--text-primary)]">{APP_NAME}</span>
             <span>·</span>
