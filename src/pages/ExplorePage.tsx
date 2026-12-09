@@ -129,7 +129,7 @@ export default function ExplorePage() {
       />
 
       <div className="border-b border-[var(--border-edge)] pb-5">
-        <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
           Explore Applications
         </h1>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -137,9 +137,49 @@ export default function ExplorePage() {
         </p>
       </div>
 
+      {/* Category Pill Rail */}
+      {(categoriesQuery.data?.length ?? 0) > 0 && (
+        <div
+          role="region"
+          aria-label="Filter by category"
+          className="-mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1"
+        >
+          <button
+            type="button"
+            onClick={() => updateParam('category', '')}
+            aria-pressed={category === ''}
+            className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+              category === ''
+                ? 'liquid-btn-primary'
+                : 'liquid-btn-secondary text-[var(--text-secondary)]'
+            }`}
+          >
+            All
+          </button>
+          {(categoriesQuery.data ?? []).map((cat) => {
+            const active = category === cat.slug;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => updateParam('category', active ? '' : cat.slug)}
+                aria-pressed={active}
+                className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                  active
+                    ? 'liquid-btn-primary'
+                    : 'liquid-btn-secondary text-[var(--text-secondary)]'
+                }`}
+              >
+                {cat.name}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* Filter Bar */}
-      <div className="glass-panel relative z-30 grid grid-cols-1 gap-3 rounded-2xl p-4 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="relative lg:col-span-2">
+      <div className="glass-panel relative z-30 grid grid-cols-1 gap-3 rounded-3xl p-4 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="relative sm:col-span-2 lg:col-span-2">
           <Search
             className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
             aria-hidden="true"
@@ -168,7 +208,7 @@ export default function ExplorePage() {
           options={PLATFORMS}
         />
 
-        <div className="flex gap-2">
+        <div className="flex gap-2 sm:col-span-2 lg:col-span-2">
           <GlassSelect
             ariaLabel="Filter by application type"
             value={type}

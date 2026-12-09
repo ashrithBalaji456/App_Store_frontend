@@ -65,6 +65,7 @@ export function FeaturedSpotlight({ apps }: { apps: PublicApplicationSummary[] }
     <section
       aria-labelledby="featured-heading"
       aria-roledescription="carousel"
+      className="space-y-6"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
@@ -74,45 +75,88 @@ export function FeaturedSpotlight({ apps }: { apps: PublicApplicationSummary[] }
         }
       }}
     >
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <h1
-            id="featured-heading"
-            className="text-xs font-semibold uppercase tracking-wider text-cyan-700 dark:text-cyan-300"
-          >
-            {count > 1 ? 'Featured Applications' : 'Featured Application'}
-          </h1>
-          {count > 1 && (
-            <span className="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--text-muted)]">
-              {safeIndex + 1} / {count}
+      {/* Editorial Motion Display Hero */}
+      <div className="relative overflow-hidden rounded-3xl border border-[var(--border-edge)] bg-[var(--bg-surface)] px-5 py-7 backdrop-blur-xl sm:px-8 sm:py-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-48 max-w-2xl rounded-full bg-gradient-to-r from-cyan-500/20 via-indigo-500/15 to-fuchsia-500/15 blur-3xl"
+        />
+        <div className="relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border-edge)] bg-[var(--bg-subtle)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-700 dark:text-cyan-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              Personal Application Studio
             </span>
+            <h2 className="mt-4 text-3xl font-extrabold uppercase leading-[1.06] tracking-tight sm:text-5xl">
+              <span className="studio-heading-gradient">Curated </span>
+              <span className="editorial-serif studio-accent-gradient text-[1.12em] font-normal lowercase">
+                Apps, Tools
+              </span>
+              <span className="studio-heading-gradient"> &amp; Web Builds</span>
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              Download native Android builds, launch live full-stack web apps, and track verified releases in one place.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              to="/explore"
+              className="liquid-btn-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
+            >
+              Explore Catalog
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/updates"
+              className="liquid-btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium"
+            >
+              Release Notes
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <h1
+              id="featured-heading"
+              className="text-xs font-semibold uppercase tracking-[0.14em] text-cyan-700 dark:text-cyan-300"
+            >
+              {count > 1 ? 'Featured Applications' : 'Featured Application'}
+            </h1>
+            {count > 1 && (
+              <span className="rounded-full border border-[var(--border-edge)] bg-[var(--bg-subtle)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--text-muted)]">
+                {safeIndex + 1} / {count}
+              </span>
+            )}
+          </div>
+
+          {count > 1 && (
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous featured application"
+                className="liquid-btn-secondary inline-flex h-8 w-8 items-center justify-center rounded-full"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next featured application"
+                className="liquid-btn-secondary inline-flex h-8 w-8 items-center justify-center rounded-full"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
           )}
         </div>
 
-        {count > 1 && (
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={goPrev}
-              aria-label="Previous featured application"
-              className="liquid-btn-secondary inline-flex h-8 w-8 items-center justify-center rounded-xl"
-            >
-              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={goNext}
-              aria-label="Next featured application"
-              className="liquid-btn-secondary inline-flex h-8 w-8 items-center justify-center rounded-xl"
-            >
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        )}
-      </div>
-
-      <div
-        className="glass-panel-strong relative overflow-hidden rounded-3xl"
+        <div
+          className="glass-panel-strong relative overflow-hidden rounded-3xl shadow-xl shadow-black/10 dark:shadow-black/50"
         onTouchStart={(e) => {
           touchStartXRef.current = e.touches[0]?.clientX ?? null;
         }}
@@ -159,12 +203,12 @@ export function FeaturedSpotlight({ apps }: { apps: PublicApplicationSummary[] }
                           {featuredApp.name}
                         </Link>
                         {featuredApp.currentPublishedVersion && (
-                          <span className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-cyan-800 dark:text-cyan-200">
+                          <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-cyan-800 dark:text-cyan-200">
                             v{featuredApp.currentPublishedVersion}
                           </span>
                         )}
                         {featuredApp.lastDeploymentStatus === 'SUCCESS' && (
-                          <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
                             <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                             Live Deployment
                           </span>
@@ -187,7 +231,7 @@ export function FeaturedSpotlight({ apps }: { apps: PublicApplicationSummary[] }
                         {featuredApp.tags?.slice(0, 3).map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-lg border border-[var(--border-edge)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted)]"
+                            className="rounded-full border border-[var(--border-edge)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]"
                           >
                             #{tag}
                           </span>
@@ -200,7 +244,7 @@ export function FeaturedSpotlight({ apps }: { apps: PublicApplicationSummary[] }
                     <Link
                       to={`/apps/${featuredApp.slug}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="liquid-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
+                      className="liquid-btn-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
                     >
                       View Application
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -212,7 +256,7 @@ export function FeaturedSpotlight({ apps }: { apps: PublicApplicationSummary[] }
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="liquid-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold"
+                        className="liquid-btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold"
                       >
                         Open Website
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -236,7 +280,7 @@ export function FeaturedSpotlight({ apps }: { apps: PublicApplicationSummary[] }
                           featuredApp.name
                         );
                       }}
-                      className="liquid-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-medium"
+                      className="liquid-btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium"
                     >
                       {saved ? (
                         <>
@@ -270,7 +314,7 @@ export function FeaturedSpotlight({ apps }: { apps: PublicApplicationSummary[] }
                   aria-current={active ? 'true' : undefined}
                   className={`group flex min-w-[200px] max-w-[270px] shrink-0 items-center gap-2.5 rounded-2xl border px-3 py-2 text-left transition-all ${
                     active
-                      ? 'border-cyan-500/45 bg-[var(--bg-surface-strong)] shadow-sm ring-1 ring-cyan-500/25'
+                      ? 'border-cyan-500/45 bg-[var(--bg-surface-strong)] shadow-sm ring-1 ring-cyan-500/25 dark:border-white/25 dark:bg-white/10 dark:ring-white/15'
                       : 'border-transparent hover:border-[var(--border-edge)] hover:bg-[var(--bg-surface)]'
                   }`}
                 >
@@ -279,7 +323,7 @@ export function FeaturedSpotlight({ apps }: { apps: PublicApplicationSummary[] }
                     <div className="flex items-center gap-1.5">
                       <span
                         className={`truncate text-xs font-semibold ${
-                          active ? 'text-cyan-700 dark:text-cyan-300' : 'text-[var(--text-primary)]'
+                          active ? 'text-cyan-700 dark:text-white' : 'text-[var(--text-primary)]'
                         }`}
                       >
                         {item.name}
@@ -294,6 +338,7 @@ export function FeaturedSpotlight({ apps }: { apps: PublicApplicationSummary[] }
             })}
           </div>
         )}
+      </div>
       </div>
     </section>
   );

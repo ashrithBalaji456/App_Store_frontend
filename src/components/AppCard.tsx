@@ -17,7 +17,7 @@ export function AppCard({ app }: { app: PublicApplicationSummary }) {
   return (
     <article
       onClick={openDetails}
-      className="glass-card group flex h-full cursor-pointer flex-col justify-between rounded-2xl p-5"
+      className="glass-card group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl p-5"
     >
       <div>
         <div className="flex items-start gap-3.5">
@@ -57,7 +57,7 @@ export function AppCard({ app }: { app: PublicApplicationSummary }) {
       <div className="mt-5 flex items-center justify-between gap-2 border-t border-[var(--border-edge)] pt-3.5">
         <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
           {isLiveWeb ? (
-            <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-700 dark:text-emerald-300">
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
               Live
             </span>
@@ -73,7 +73,7 @@ export function AppCard({ app }: { app: PublicApplicationSummary }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="liquid-btn-secondary inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-semibold"
+              className="liquid-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold"
             >
               Open
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -82,7 +82,7 @@ export function AppCard({ app }: { app: PublicApplicationSummary }) {
           <Link
             to={`/apps/${app.slug}`}
             onClick={(e) => e.stopPropagation()}
-            className="liquid-btn-primary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold"
+            className="liquid-btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold"
           >
             {hasDownload ? (
               <>

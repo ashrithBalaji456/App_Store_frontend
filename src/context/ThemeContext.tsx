@@ -21,7 +21,7 @@ function getInitialTheme(): Theme {
   } catch {
     // ignore storage access issues
   }
-  return 'light';
+  return 'dark';
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

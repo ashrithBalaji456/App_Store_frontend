@@ -4,6 +4,7 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -11,31 +12,31 @@
   :root {
     color-scheme: light;
     --bg-canvas: #eef4fb;
-    --bg-surface: rgba(255, 255, 255, 0.62);
-    --bg-surface-strong: rgba(255, 255, 255, 0.88);
-    --bg-subtle: rgba(255, 255, 255, 0.50);
-    --border-hairline: rgba(255, 255, 255, 0.72);
+    --bg-surface: rgba(255, 255, 255, 0.72);
+    --bg-surface-strong: rgba(255, 255, 255, 0.90);
+    --bg-subtle: rgba(15, 23, 42, 0.04);
+    --border-hairline: rgba(255, 255, 255, 0.85);
     --border-edge: rgba(148, 163, 184, 0.28);
-    --text-primary: #0b1324;
+    --text-primary: #090d16;
     --text-secondary: #334155;
     --text-muted: #5b6b82;
-    --glass-shadow: 0 12px 36px -10px rgba(30, 58, 138, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
-    --glass-shadow-hover: 0 20px 44px -12px rgba(6, 182, 212, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+    --glass-shadow: 0 12px 36px -12px rgba(15, 23, 42, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+    --glass-shadow-hover: 0 22px 48px -14px rgba(14, 165, 233, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 0.98);
   }
 
   .dark {
     color-scheme: dark;
-    --bg-canvas: #060914;
-    --bg-surface: rgba(17, 24, 44, 0.60);
-    --bg-surface-strong: rgba(14, 21, 40, 0.88);
-    --bg-subtle: rgba(255, 255, 255, 0.06);
-    --border-hairline: rgba(255, 255, 255, 0.14);
-    --border-edge: rgba(148, 163, 184, 0.16);
-    --text-primary: #f1f5ff;
+    --bg-canvas: #090a0f;
+    --bg-surface: rgba(17, 19, 28, 0.76);
+    --bg-surface-strong: rgba(12, 14, 21, 0.90);
+    --bg-subtle: rgba(255, 255, 255, 0.05);
+    --border-hairline: rgba(255, 255, 255, 0.12);
+    --border-edge: rgba(255, 255, 255, 0.09);
+    --text-primary: #f8fafc;
     --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
-    --glass-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
-    --glass-shadow-hover: 0 22px 48px -12px rgba(56, 189, 248, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
+    --text-muted: #8b95a7;
+    --glass-shadow: 0 18px 46px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.10);
+    --glass-shadow-hover: 0 26px 58px -14px rgba(56, 189, 248, 0.18), inset 0 1px 0 0 rgba(255, 255, 255, 0.20);
   }
 
   html {
@@ -116,10 +117,44 @@
 
 .dark .liquid-canvas::before {
   background-image:
-    radial-gradient(at 10% 10%, rgba(14, 165, 233, 0.22) 0px, transparent 48%),
-    radial-gradient(at 88% 12%, rgba(139, 92, 246, 0.22) 0px, transparent 48%),
-    radial-gradient(at 80% 78%, rgba(217, 70, 239, 0.15) 0px, transparent 52%),
-    radial-gradient(at 15% 84%, rgba(20, 184, 166, 0.16) 0px, transparent 50%);
+    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(165, 180, 252, 0.16) 0px, transparent 65%),
+    radial-gradient(at 12% 14%, rgba(34, 211, 238, 0.11) 0px, transparent 48%),
+    radial-gradient(at 88% 16%, rgba(139, 92, 246, 0.14) 0px, transparent 50%),
+    radial-gradient(at 72% 84%, rgba(56, 189, 248, 0.07) 0px, transparent 52%);
+}
+
+.editorial-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.studio-heading-gradient {
+  background: linear-gradient(180deg, #090d16 20%, #334155 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .studio-heading-gradient {
+  background: linear-gradient(180deg, #ffffff 25%, #cbd5e1 75%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.studio-accent-gradient {
+  background: linear-gradient(135deg, #0284c7 0%, #6366f1 55%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .studio-accent-gradient {
+  background: linear-gradient(135deg, #f8fafc 0%, #c7d2fe 45%, #67e8f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .glass-panel {
