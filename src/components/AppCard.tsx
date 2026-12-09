@@ -1,27 +1,34 @@
 import { ArrowUpRight, CheckCircle2, Download } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import type { PublicApplicationSummary } from '../types/api';
 import { formatAppTypeLabel, getAppAvailabilityLabel } from '../utils/format';
 import { AppIcon } from './AppIcon';
 import { PlatformBadges } from './PlatformBadges';
 
 export function AppCard({ app }: { app: PublicApplicationSummary }) {
+  const navigate = useNavigate();
   const hasDownload =
     app.androidDownloadAvailable || app.windowsDownloadAvailable || app.otherDownloadAvailable;
   const availability = getAppAvailabilityLabel(app);
   const isLiveWeb = app.lastDeploymentStatus === 'SUCCESS';
 
+  const openDetails = () => navigate(`/apps/${app.slug}`);
+
   return (
-    <article className="glass-card group flex h-full flex-col justify-between rounded-2xl p-5">
+    <article
+      onClick={openDetails}
+      className="glass-card group flex h-full cursor-pointer flex-col justify-between rounded-2xl p-5"
+    >
       <div>
         <div className="flex items-start gap-3.5">
-          <Link to={`/apps/${app.slug}`} className="shrink-0">
+          <Link to={`/apps/${app.slug}`} onClick={(e) => e.stopPropagation()} className="shrink-0">
             <AppIcon name={app.name} iconUrl={app.iconUrl} size="md" />
           </Link>
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-2">
               <Link
                 to={`/apps/${app.slug}`}
+                onClick={(e) => e.stopPropagation()}
                 className="text-base font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-cyan-700 dark:group-hover:text-cyan-300"
               >
                 {app.name}
@@ -65,6 +72,7 @@ export function AppCard({ app }: { app: PublicApplicationSummary }) {
               href={app.productionWebsiteUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
               className="liquid-btn-secondary inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-semibold"
             >
               Open
@@ -73,6 +81,7 @@ export function AppCard({ app }: { app: PublicApplicationSummary }) {
           )}
           <Link
             to={`/apps/${app.slug}`}
+            onClick={(e) => e.stopPropagation()}
             className="liquid-btn-primary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold"
           >
             {hasDownload ? (

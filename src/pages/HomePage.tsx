@@ -9,7 +9,7 @@ import {
   FolderOpen,
   Layers,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { publicApi } from '../api/publicApi';
 import { AppCard } from '../components/AppCard';
 import { AppIcon } from '../components/AppIcon';
@@ -21,6 +21,7 @@ import { useToast } from '../context/ToastContext';
 import { formatAppTypeLabel, formatDate, getAppAvailabilityLabel } from '../utils/format';
 
 export default function HomePage() {
+  const navigate = useNavigate();
   const { isSaved, toggleApp } = useLibrary();
   const toast = useToast();
 
@@ -78,7 +79,10 @@ export default function HomePage() {
             </h1>
           </div>
 
-          <div className="glass-panel-strong relative overflow-hidden rounded-3xl p-6 sm:p-8">
+          <div
+            onClick={() => navigate(`/apps/${featuredApp.slug}`)}
+            className="glass-panel-strong relative cursor-pointer overflow-hidden rounded-3xl p-6 transition-transform duration-200 hover:-translate-y-0.5 sm:p-8"
+          >
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-gradient-to-br from-cyan-400/25 via-indigo-500/20 to-fuchsia-500/20 blur-3xl"
@@ -127,6 +131,7 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-3 lg:shrink-0">
                 <Link
                   to={`/apps/${featuredApp.slug}`}
+                  onClick={(e) => e.stopPropagation()}
                   className="liquid-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
                 >
                   View Application
@@ -138,6 +143,7 @@ export default function HomePage() {
                     href={featuredApp.productionWebsiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
                     className="liquid-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold"
                   >
                     Open Website
@@ -147,7 +153,8 @@ export default function HomePage() {
 
                 <button
                   type="button"
-                  onClick={() => {
+                  onClick={(e) => {
+                    e.stopPropagation();
                     const alreadySaved = isSaved(featuredApp.slug);
                     toggleApp({
                       slug: featuredApp.slug,
