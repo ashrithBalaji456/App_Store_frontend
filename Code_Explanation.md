@@ -1,8 +1,6 @@
 # Ashrith_Store — Frontend Complete Simple-English Code Guide
 
-> **Interactive 3D Companion:** Want to *watch* React pages, TanStack Query cache, JWT auto-refresh, 3D glassmorphic UI, and GitHub webhook updates flow live? Open [`Code_Explanation_3D.html`](./Code_Explanation_3D.html) in Chrome or Edge!
-
-This guide explains **every single file, library, React hook, TypeScript keyword, routing flow, and GitHub Webhook connection** inside `Frontend/` using **simple everyday English** — zero prior coding background required.
+This guide explains **every single file, library, React hook, TypeScript keyword, routing flow, visual diagram, and GitHub Webhook connection** inside `Frontend/` using **simple everyday English** — designed cleanly for reading right inside GitHub.
 
 ---
 
@@ -36,21 +34,91 @@ flowchart LR
 
 ## 1. End-to-End Frontend Flows (How Things Actually Happen)
 
-### Flow 1 — First Page Load & Theme Flash Prevention
-1. Vercel serves **`index.html`** (`vercel.json` rewrites every URL like `/apps/smart-sleep-timer` to `/index.html` so deep links never 404).
-2. A tiny inline `<script>` inside `index.html` reads `localStorage.getItem('ashrith_store_theme')` *before React even loads*, adding `.dark` class immediately so dark-mode users never see a bright white flash.
-3. **`src/main.tsx`** mounts React into `<div id="root">`.
-4. **`src/App.tsx`** wraps the app in 5 global providers: `QueryClientProvider` -> `ThemeProvider` -> `ToastProvider` -> `AuthProvider` -> `LibraryProvider`, plus `BrowserRouter` with lazy code-split pages (`React.lazy` + `Suspense`).
+### Flow 1 — First Page Load, Providers & Lazy Route Tree
+
+```mermaid
+flowchart TB
+    HTML["index.html sets .dark class BEFORE React loads (no white flash!)"] --> MAIN["src/main.tsx mounts App + index.css (Tailwind v4)"]
+    MAIN --> PROV["src/App.tsx wraps 5 Global Providers"]
+    PROV --> QC["QueryClientProvider (30s smart API cache)"]
+    QC --> TH["ThemeProvider + ToastProvider + AuthProvider + LibraryProvider"]
+    TH --> ROUTER["BrowserRouter + React.lazy code splitting"]
+
+    ROUTER --> PUB["StoreLayout (Navbar + Mobile Tabs + ConstellationBackground)"]
+    PUB --> P1["/ -> HomePage (FeaturedSpotlight + Recommended)"]
+    PUB --> P2["/explore -> ExplorePage (Debounced Search + GlassSelect)"]
+    PUB --> P3["/categories -> CategoriesPage"]
+    PUB --> P4["/apps/:slug -> AppDetailPage (Downloads, Markdown, Screenshots)"]
+    PUB --> P5["/updates -> UpdateCenterPage (GitHub Releases + Live Deploys)"]
+    PUB --> P6["/library -> LibraryPage (localStorage Bookmarks)"]
+
+    ROUTER --> ALOG["/admin/login -> AdminLoginPage"]
+    ROUTER --> ADM["AdminLayout (Auth Guard -> /admin/*)"]
+    ADM --> A1["Dashboard, Apps, Editor (5 Tabs), Categories, Deployments & Hooks"]
+```
 
 ### Flow 2 — Browsing, Debounced Search & Filter Sharing (`ExplorePage.tsx`)
-1. Typing `"sleep"` updates `inputQuery` immediately in the search box, while **`useDebounce(inputQuery, 300)`** waits 300ms after you stop typing before updating URL `?q=sleep`.
-2. URL query params (`q`, `category`, `platform`, `type`, `sort`, `page`) drive React Query (`useQuery`), so refreshing or sharing the link preserves the exact filtered screen.
-3. Custom glassmorphic **`GlassSelect.tsx`** renders rounded dropdown menus with keyboard navigation (Arrow keys, Enter, Escape) and `cursor-pointer`.
+
+```mermaid
+sequenceDiagram
+    participant User as "Visitor Typing 'sleep'"
+    participant EP as "ExplorePage + useDebounce"
+    participant URL as "useSearchParams (?q=sleep)"
+    participant RQ as "TanStack useQuery"
+    participant API as "Render Backend"
+
+    User->>EP: Types s - l - e - e - p rapidly
+    Note over EP: useDebounce waits 300ms after last keypress
+    EP->>URL: Updates URL query params (?q=sleep&category=...)
+    URL->>RQ: Triggers cache lookup for ['public','apps', params]
+    alt Cached within 30s
+        RQ-->>User: Instant render from memory!
+    else Not cached
+        RQ->>API: GET /api/v1/public/apps?q=sleep
+        API-->>RQ: JSON PageResponse + AppCards
+        RQ-->>User: Renders glass AppCards + pagination
+    end
+```
 
 ### Flow 3 — Admin Login & Automatic Silent Token Renewal (`client.ts` + `AuthContext.tsx`)
-1. In **`AdminLoginPage.tsx`**, submitting email + password sends `POST /api/v1/auth/login`.
-2. **`AuthContext`** saves `{ accessToken, refreshToken }` in `localStorage` and shows a green toast (`ToastContext`).
-3. If an Admin API call returns **`401 Unauthorized`** because the 15-minute `accessToken` expired, **`apiRequest()`** inside `src/api/client.ts` automatically pauses, calls `POST /api/v1/auth/refresh` **once** (shared `refreshPromise` lock prevents 5 simultaneous tabs from colliding!), updates storage, and seamlessly retries your request! If refresh fails, it logs you out cleanly and redirects to `/admin/login`.
+
+```mermaid
+sequenceDiagram
+    participant Admin as "Admin User"
+    participant UI as "AdminAppEditorPage"
+    participant Client as "src/api/client.ts"
+    participant Lock as "Shared refreshPromise Lock"
+    participant BE as "Backend Auth (/refresh)"
+
+    Admin->>UI: Clicks Publish or Save Changes
+    UI->>Client: apiRequest(url, { auth: true })
+    Client->>BE: Request with 15-min Bearer accessToken
+    alt Access Token Valid
+        BE-->>UI: 200 OK JSON + Green Toast popup
+    else 401 Expired (after 15 minutes)
+        BE-->>Client: 401 Unauthorized
+        Client->>Lock: Acquire refreshPromise (prevents multiple parallel refresh collisions!)
+        Lock->>BE: POST /api/v1/auth/refresh (once)
+        alt Refresh Valid
+            BE-->>Lock: New accessToken + rotated refreshToken
+            Lock->>Client: Save to localStorage & retry original request
+            Client-->>UI: 200 OK (Admin never got kicked out!)
+        else Refresh Invalid / Reused
+            Lock-->>Client: clearStoredAuth() -> redirect /admin/login
+        end
+    end
+```
+
+### Flow 4 — Personal Library Bookmarks & Offline Honesty
+
+```mermaid
+flowchart TD
+    L1["User clicks Save on AppDetailPage"] --> L2["LibraryContext saves { slug, notedVersion } to browser localStorage"]
+    L2 --> L3["User opens /library"]
+    L3 --> L4["LibraryPage posts batch list -> POST /api/v1/public/updates/check"]
+    L4 -->|Backend Online| L5["Compares notedVersion vs Backend latestVersion -> shows Update Available badge!"]
+    L4 -->|Backend Asleep / Offline| L6["StateViews shows real Alert + Retry button (NEVER fake placeholder apps!)"]
+```
 
 ---
 
@@ -125,7 +193,20 @@ Think of **`package.json`** as the Frontend's version of `pom.xml` — it lists 
 ---
 ---
 
-## 4. Config & Root Files Explained
+## 4. Architecture Layers & Config Overview
+
+```mermaid
+flowchart TB
+    L1["Layer 1: Entry & Shell (index.html, vercel.json, main.tsx, App.tsx, index.css)"]
+    L2["Layer 2: Visual UI Components (ConstellationBackground, StoreLayout, FeaturedSpotlight, GlassSelect, MarkdownContent, AppCard)"]
+    L3["Layer 3: 12 Lazy Pages (Home, Explore, Categories, AppDetail, Updates, Library + 6 Admin Pages)"]
+    L4["Layer 4: Shared Memory (AuthContext, LibraryContext, ToastContext, ThemeContext, TanStack Query)"]
+    L5["Layer 5: API Courier & Formatters (client.ts 401 refresh lock, publicApi.ts, adminApi.ts, types/api.ts, format.ts)"]
+    L6["Layer 6: Render Java Backend + Neon PostgreSQL + GitHub Webhooks"]
+    L1 --> L2 --> L3 --> L4 --> L5 --> L6
+```
+
+### Config & Root Files Explained
 
 - **`index.html` (41 lines):** Loads Google Fonts (`Plus Jakarta Sans`, `Instrument Serif`, `JetBrains Mono`), sets SEO/Open Graph meta tags, runs the pre-render dark-mode check (`localStorage`), and boots `/src/main.tsx`.
 - **`vercel.json` (5 lines):** Tells Vercel's web server *"If anyone visits `/explore`, `/apps/smart-sleep-timer`, or `/admin`, serve `/index.html` instead of returning a 404"* so React Router handles the URL cleanly.
@@ -237,7 +318,3 @@ Think of **`package.json`** as the Frontend's version of `pom.xml` — it lists 
 39. **`src/test/setup.ts` (1 line):** Loads `@testing-library/jest-dom/vitest` assertions (`toBeInTheDocument`, etc.).
 40. **`src/test/AppStoreComponents.test.tsx` (280 lines):** Vitest + React Testing Library unit tests verifying `AppCard`, `"APK not available yet"` honesty, `LibraryProvider` bookmarking & updates, `ErrorState` retry callback, `GlassSelect` keyboard navigation, `FeaturedSpotlight` auto-advance & links, `MarkdownContent` headings/bold/code/lists, and `getDisplayAssetFileName` APK renaming!
 41. **`e2e/marketplace.spec.ts` (107 lines):** End-to-end Playwright browser suite verifying offline error state without fake apps, mobile & desktop zero horizontal overflow, full Admin login -> create app -> publish -> `"APK not available yet"` -> add `1.0.0` APK -> download button appearing!
-
----
-
-> **Next Step:** Open [`Code_Explanation_3D.html`](./Code_Explanation_3D.html) in Chrome or Edge to watch React routes, TanStack Query caching, JWT auto-refresh, and GitHub Webhooks flow live in 3D!
