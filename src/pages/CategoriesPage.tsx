@@ -39,12 +39,12 @@ export default function CategoriesPage() {
           description="Categories added by the administrator will appear here."
         />
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {categoriesQuery.data?.map((category) => (
             <Link
               key={category.id}
               to={`/explore?category=${encodeURIComponent(category.slug)}`}
-              className="glass-card group flex flex-col justify-between rounded-2xl p-5"
+              className="glass-card group flex flex-col justify-between rounded-3xl p-4 sm:p-5"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">

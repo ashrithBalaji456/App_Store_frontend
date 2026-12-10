@@ -80,7 +80,11 @@ export default function UpdateCenterPage() {
       </div>
 
       {/* Filter Tabs */}
-      <div role="tablist" aria-label="Filter updates by platform" className="flex flex-wrap gap-2">
+      <div
+        role="tablist"
+        aria-label="Filter updates by platform"
+        className="no-scrollbar -mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap"
+      >
         {filterTabs.map((tab) => {
           const active = filter === tab.id;
           return (
@@ -90,7 +94,7 @@ export default function UpdateCenterPage() {
               aria-selected={active}
               type="button"
               onClick={() => setFilter(tab.id)}
-              className={`rounded-xl px-3.5 py-1.5 text-sm font-medium transition ${
+              className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm ${
                 active ? 'liquid-btn-primary' : 'liquid-btn-secondary'
               }`}
             >

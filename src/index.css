@@ -72,6 +72,12 @@
   }
 
   /* Tactile click bounce for buttons */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
   button:not(:disabled):active,
   [role="button"]:not([aria-disabled="true"]):active {
     transform: scale(0.97);
@@ -254,4 +260,13 @@
 
 .pb-safe {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

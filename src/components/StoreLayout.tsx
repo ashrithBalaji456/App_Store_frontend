@@ -42,8 +42,10 @@ export function StoreLayout() {
     }`;
 
   const mobileTabClass = ({ isActive }: { isActive: boolean }) =>
-    `flex flex-1 flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium transition-colors ${
-      isActive ? 'text-cyan-600 dark:text-cyan-300' : 'text-[var(--text-muted)]'
+    `flex min-h-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1.5 text-[11px] font-semibold transition-all ${
+      isActive
+        ? 'bg-cyan-500/15 text-cyan-700 ring-1 ring-cyan-500/30 dark:bg-white/12 dark:text-white dark:ring-white/20'
+        : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
     }`;
 
   return (
@@ -51,16 +53,16 @@ export function StoreLayout() {
       <ConstellationBackground />
 
       {/* Top Editorial Motion Floating Navigation */}
-      <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
-        <div className="glass-panel-strong mx-auto flex h-14 max-w-[1680px] items-center justify-between gap-3 rounded-full px-3.5 shadow-lg shadow-black/15 dark:shadow-black/50 sm:px-5">
-          <div className="flex items-center gap-5">
-            <Link to="/" className="group flex items-center gap-2.5 focus-visible:rounded-lg">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 via-indigo-600 to-fuchsia-600 shadow-md shadow-indigo-500/30 transition-transform group-hover:scale-105">
+      <header className="sticky top-0 z-40 px-3 pt-2.5 sm:px-6 sm:pt-3">
+        <div className="glass-panel-strong mx-auto flex h-14 max-w-[1680px] items-center justify-between gap-2 rounded-full px-3 shadow-lg shadow-black/15 dark:shadow-black/50 sm:gap-3 sm:px-5">
+          <div className="flex min-w-0 items-center gap-4 sm:gap-5">
+            <Link to="/" className="group flex min-w-0 items-center gap-2 focus-visible:rounded-lg sm:gap-2.5">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 via-indigo-600 to-fuchsia-600 shadow-md shadow-indigo-500/30 transition-transform group-hover:scale-105 sm:h-9 sm:w-9">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 36 36"
                   fill="none"
-                  className="h-6 w-6 shrink-0"
+                  className="h-5 w-5 shrink-0 sm:h-6 sm:w-6"
                   aria-hidden="true"
                 >
                   <path
@@ -69,7 +71,7 @@ export function StoreLayout() {
                   />
                 </svg>
               </div>
-              <span className="bg-gradient-to-r from-slate-900 via-indigo-900 to-cyan-800 bg-clip-text text-base font-bold tracking-tight text-transparent dark:from-white dark:via-cyan-200 dark:to-indigo-200">
+              <span className="truncate bg-gradient-to-r from-slate-900 via-indigo-900 to-cyan-800 bg-clip-text text-[15px] font-bold tracking-tight text-transparent dark:from-white dark:via-cyan-200 dark:to-indigo-200 sm:text-base">
                 {APP_NAME}
               </span>
             </Link>
@@ -168,7 +170,7 @@ export function StoreLayout() {
       </header>
 
       {/* Page Content */}
-      <main className="relative z-10 mx-auto w-full max-w-[1680px] flex-1 px-4 py-6 pb-24 sm:px-6 sm:py-8 md:pb-12 lg:px-8">
+      <main className="relative z-10 mx-auto w-full max-w-[1680px] flex-1 px-3.5 py-5 pb-28 sm:px-6 sm:py-8 md:pb-12 lg:px-8">
         <Outlet />
       </main>
 
@@ -200,25 +202,26 @@ export function StoreLayout() {
         </div>
       </footer>
 
-      {/* Mobile Bottom Navigation */}
+      {/* Mobile Floating Pill Bottom Navigation */}
       <nav
         aria-label="Mobile navigation"
-        className="glass-panel-strong pb-safe fixed inset-x-0 bottom-0 z-40 flex rounded-none border-x-0 border-b-0 md:hidden"
+        style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
+        className="glass-panel-strong fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-md items-center gap-1 rounded-full p-1.5 shadow-2xl shadow-black/25 dark:shadow-black/65 md:hidden"
       >
         <NavLink to="/" end className={mobileTabClass}>
-          <Home className="h-5 w-5" aria-hidden="true" />
+          <Home className="h-[18px] w-[18px]" aria-hidden="true" />
           <span>Home</span>
         </NavLink>
         <NavLink to="/explore" className={mobileTabClass}>
-          <Compass className="h-5 w-5" aria-hidden="true" />
+          <Compass className="h-[18px] w-[18px]" aria-hidden="true" />
           <span>Explore</span>
         </NavLink>
         <NavLink to="/updates" className={mobileTabClass}>
-          <RefreshCw className="h-5 w-5" aria-hidden="true" />
+          <RefreshCw className="h-[18px] w-[18px]" aria-hidden="true" />
           <span>Updates</span>
         </NavLink>
         <NavLink to="/library" className={mobileTabClass}>
-          <Bookmark className="h-5 w-5" aria-hidden="true" />
+          <Bookmark className="h-[18px] w-[18px]" aria-hidden="true" />
           <span>Library</span>
         </NavLink>
       </nav>

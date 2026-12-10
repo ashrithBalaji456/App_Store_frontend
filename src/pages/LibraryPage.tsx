@@ -134,7 +134,7 @@ export default function LibraryPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                   <label className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
                     <span>Your version:</span>
                     <input
@@ -143,7 +143,7 @@ export default function LibraryPage() {
                       onChange={(e) => updateNotedVersion(item.slug, e.target.value)}
                       placeholder="e.g. 1.0.0"
                       aria-label={`Noted installed version for ${item.name}`}
-                      className="glass-input h-8 w-24 rounded-lg px-2 font-mono text-xs"
+                      className="glass-input h-9 w-24 rounded-full px-3 font-mono text-xs"
                     />
                   </label>
 
@@ -152,7 +152,7 @@ export default function LibraryPage() {
                       href={liveInfo.webDeployment.productionWebsiteUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="liquid-btn-secondary inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold"
+                      className="liquid-btn-secondary inline-flex min-h-[38px] items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold"
                     >
                       Open
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -161,7 +161,7 @@ export default function LibraryPage() {
 
                   <Link
                     to={`/apps/${item.slug}`}
-                    className="liquid-btn-primary rounded-xl px-3.5 py-1.5 text-xs font-semibold"
+                    className="liquid-btn-primary inline-flex min-h-[38px] items-center rounded-full px-4 py-1.5 text-xs font-semibold"
                   >
                     {hasNewer ? 'Get Update' : 'Details'}
                   </Link>
@@ -173,7 +173,7 @@ export default function LibraryPage() {
                       toast.info('Removed from Library', item.name);
                     }}
                     aria-label={`Remove ${item.name} from library`}
-                    className="liquid-btn-secondary inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-medium hover:border-rose-400/50 hover:text-rose-600 dark:hover:text-rose-400"
+                    className="liquid-btn-secondary inline-flex min-h-[38px] items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium hover:border-rose-400/50 hover:text-rose-600 dark:hover:text-rose-400"
                   >
                     <BookmarkX className="h-3.5 w-3.5" aria-hidden="true" />
                     Remove

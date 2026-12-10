@@ -142,7 +142,7 @@ export default function ExplorePage() {
         <div
           role="region"
           aria-label="Filter by category"
-          className="-mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1"
+          className="no-scrollbar -mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1"
         >
           <button
             type="button"
@@ -208,7 +208,7 @@ export default function ExplorePage() {
           options={PLATFORMS}
         />
 
-        <div className="flex gap-2 sm:col-span-2 lg:col-span-2">
+        <div className="grid grid-cols-1 gap-3 sm:col-span-2 sm:grid-cols-2 lg:col-span-2">
           <GlassSelect
             ariaLabel="Filter by application type"
             value={type}

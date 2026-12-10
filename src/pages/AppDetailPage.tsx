@@ -157,7 +157,7 @@ export default function AppDetailPage() {
   const primaryAsset = currentAssets[0];
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6 sm:space-y-10">
       <SeoHead
         title={app.name}
         description={app.shortDescription ?? `${app.name} — ${formatAppTypeLabel(app.applicationType)} on Ashrith_Store.`}
@@ -186,23 +186,28 @@ export default function AppDetailPage() {
       </div>
 
       {/* Application Header */}
-      <section className="glass-panel-strong rounded-3xl p-6 sm:p-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-            <AppIcon name={app.name} iconUrl={app.iconUrl} size="xl" />
-            <div className="min-w-0 max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+      <section className="glass-panel-strong rounded-3xl p-4 sm:p-8">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-6">
+          <div className="flex items-start gap-3.5 sm:gap-5">
+            <AppIcon
+              name={app.name}
+              iconUrl={app.iconUrl}
+              size="lg"
+              className="h-16 w-16 rounded-2xl sm:h-24 sm:w-24 sm:rounded-3xl"
+            />
+            <div className="min-w-0 max-w-2xl flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
                   {app.name}
                 </h1>
                 {app.currentPublishedVersion && (
-                  <span className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-cyan-800 dark:text-cyan-200">
+                  <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-cyan-800 dark:text-cyan-200">
                     v{app.currentPublishedVersion}
                   </span>
                 )}
               </div>
 
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--text-muted)]">
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[var(--text-muted)] sm:text-sm">
                 {app.category ? (
                   <Link
                     to={`/explore?category=${encodeURIComponent(app.category.slug)}`}
@@ -224,25 +229,25 @@ export default function AppDetailPage() {
               </div>
 
               {app.shortDescription && (
-                <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:mt-3 sm:text-base">
                   {app.shortDescription}
                 </p>
               )}
 
-              <div className="mt-4">
+              <div className="mt-3 sm:mt-4">
                 <PlatformBadges platforms={app.supportedPlatforms} />
               </div>
             </div>
           </div>
 
           {/* Primary Actions */}
-          <div className="flex flex-wrap items-center gap-2.5 lg:shrink-0">
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center lg:shrink-0">
             {primaryAsset && currentVersion && (
               <button
                 type="button"
                 disabled={downloadingAssetId === primaryAsset.id}
                 onClick={() => handleDownloadAsset(currentVersion.id, primaryAsset)}
-                className="liquid-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
+                className="liquid-btn-primary col-span-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold disabled:opacity-60 sm:col-span-1"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 {downloadingAssetId === primaryAsset.id
@@ -256,8 +261,8 @@ export default function AppDetailPage() {
                 href={app.productionWebsiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold ${
-                  primaryAsset ? 'liquid-btn-secondary' : 'liquid-btn-primary'
+                className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold ${
+                  primaryAsset ? 'liquid-btn-secondary' : 'liquid-btn-primary col-span-2 sm:col-span-1'
                 }`}
               >
                 Open Website
@@ -279,7 +284,7 @@ export default function AppDetailPage() {
                 toast.success(saved ? 'Removed from Library' : 'Saved to Library', app.name);
               }}
               aria-pressed={saved}
-              className="liquid-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-sm font-medium"
+              className="liquid-btn-secondary inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-sm font-medium"
             >
               {saved ? (
                 <>
@@ -298,7 +303,7 @@ export default function AppDetailPage() {
               type="button"
               onClick={() => handleCopy('share', window.location.href, 'Link')}
               aria-label="Copy shareable link"
-              className="liquid-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-sm font-medium"
+              className="liquid-btn-secondary inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-sm font-medium"
             >
               {copiedKey === 'share' ? (
                 <>
