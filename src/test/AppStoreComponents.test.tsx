@@ -9,7 +9,7 @@ import { ErrorState } from '../components/StateViews';
 import { LibraryProvider, useLibrary } from '../context/LibraryContext';
 import { ToastProvider } from '../context/ToastContext';
 import type { PublicApplicationSummary } from '../types/api';
-import { formatFileSize, getAppAvailabilityLabel } from '../utils/format';
+import { formatFileSize, getAppAvailabilityLabel, getDisplayAssetFileName } from '../utils/format';
 
 describe('format utilities', () => {
   it('formats file sizes cleanly', () => {
@@ -47,6 +47,18 @@ describe('format utilities', () => {
         productionWebsiteUrl: 'https://example.com',
       })
     ).toBe('Web App');
+  });
+
+  it('replaces generic app-debug.apk names with branded app and version filenames', () => {
+    expect(getDisplayAssetFileName('daily-planner', '1.0.3', 'app-debug.apk')).toBe(
+      'daily-planner-v1.0.3.apk'
+    );
+    expect(getDisplayAssetFileName('smart-sleep-timer', 'v1.0.0', 'app-release.apk')).toBe(
+      'smart-sleep-timer-v1.0.0.apk'
+    );
+    expect(getDisplayAssetFileName('custom-tool', '2.1.0', 'custom-tool-win64.zip')).toBe(
+      'custom-tool-win64.zip'
+    );
   });
 });
 

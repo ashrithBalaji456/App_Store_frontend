@@ -1,4 +1,4 @@
-import { apiRequest } from './client';
+import { API_BASE_URL, apiRequest } from './client';
 import type {
   ApplicationType,
   AppUpdateInfoResponse,
@@ -105,6 +105,9 @@ export const publicApi = {
       method: 'POST',
       body: { apps },
     }),
+
+  getDirectDownloadUrl: (slug: string, versionId: string, assetId: string) =>
+    `${API_BASE_URL}/api/v1/public/apps/${encodeURIComponent(slug)}/versions/${encodeURIComponent(versionId)}/assets/${encodeURIComponent(assetId)}/file?session=${encodeURIComponent(getAnonymousSessionId())}`,
 
   resolveDownloadLink: (slug: string, versionId: string, assetId: string) =>
     apiRequest<DownloadLinkResponse>(

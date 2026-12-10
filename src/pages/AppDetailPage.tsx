@@ -35,6 +35,7 @@ import {
   formatDateTime,
   formatFileSize,
   formatPlatformLabel,
+  getDisplayAssetFileName,
 } from '../utils/format';
 
 export default function AppDetailPage() {
@@ -103,24 +104,29 @@ export default function AppDetailPage() {
     }
   };
 
-  const handleDownloadAsset = async (versionId: string, asset: AssetResponse) => {
+  const handleDownloadAsset = (versionId: string, asset: AssetResponse, versionNumber?: string) => {
     setDownloadingAssetId(asset.id);
     try {
-      const link = await publicApi.resolveDownloadLink(slug, versionId, asset.id);
+      const effectiveVersion = versionNumber ?? currentVersion?.versionNumber ?? '';
+      const displayName = getDisplayAssetFileName(app?.slug ?? slug, effectiveVersion, asset.fileName);
+      const directUrl = publicApi.getDirectDownloadUrl(slug, versionId, asset.id);
+
       const anchor = document.createElement('a');
-      anchor.href = link.downloadUrl;
-      anchor.target = '_blank';
-      anchor.rel = 'noopener noreferrer';
-      anchor.download = link.fileName;
+      anchor.href = directUrl;
+      anchor.download = displayName;
+      anchor.style.display = 'none';
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();
 
-      toast.success('Download started', `${link.fileName} (v${link.versionNumber})`);
+      toast.success(
+        'Download started',
+        effectiveVersion ? `${displayName} (v${effectiveVersion})` : displayName
+      );
     } catch (err) {
       toast.error('Download failed', (err as Error).message || 'Download could not be started.');
     } finally {
-      setDownloadingAssetId(null);
+      window.setTimeout(() => setDownloadingAssetId(null), 600);
     }
   };
 
@@ -343,7 +349,7 @@ export default function AppDetailPage() {
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="truncate font-medium text-[var(--text-primary)]">
-                          {asset.fileName}
+                          {getDisplayAssetFileName(app.slug, currentVersion.versionNumber, asset.fileName)}
                         </span>
                         <span className="rounded-md bg-cyan-500/15 px-1.5 py-0.5 font-mono text-xs text-cyan-800 dark:text-cyan-200">
                           {asset.fileType}
@@ -529,11 +535,11 @@ export default function AppDetailPage() {
                                 <button
                                   key={asset.id}
                                   type="button"
-                                  onClick={() => handleDownloadAsset(ver.id, asset)}
+                                  onClick={() => handleDownloadAsset(ver.id, asset, ver.versionNumber)}
                                   className="liquid-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium"
                                 >
                                   <Download className="h-3 w-3" />
-                                  {asset.fileName} ({formatFileSize(asset.fileSize)})
+                                  {getDisplayAssetFileName(app.slug, ver.versionNumber, asset.fileName)} ({formatFileSize(asset.fileSize)})
                                 </button>
                               ))}
                             </div>

@@ -99,3 +99,27 @@ export function getAppAvailabilityLabel(app: {
   }
   return 'Source repository';
 }
+
+const GENERIC_ASSET_NAME_RE =
+  /^(app(-(debug|release(-unsigned)?|universal|arm64-v8a|armeabi-v7a|x86_64))?|debug|release|setup|installer)(\.[a-z0-9]{1,10})?$/i;
+
+/**
+ * Replaces generic build filenames (like app-debug.apk) with an app- and
+ * version-specific name such as daily-planner-v1.0.3.apk.
+ */
+export function getDisplayAssetFileName(
+  appSlug: string,
+  versionNumber: string | undefined,
+  rawFileName: string
+): string {
+  const trimmed = rawFileName.trim();
+  if (trimmed && !GENERIC_ASSET_NAME_RE.test(trimmed)) {
+    return trimmed;
+  }
+
+  const dotIdx = trimmed.lastIndexOf('.');
+  const ext = dotIdx > 0 ? trimmed.slice(dotIdx).toLowerCase() : '.apk';
+  const safeSlug = (appSlug || 'app').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '');
+  const cleanVersion = (versionNumber ?? '1.0.0').trim().replace(/^[vV]+/, '');
+  return `${safeSlug || 'app'}-v${cleanVersion || '1.0.0'}${ext}`;
+}
