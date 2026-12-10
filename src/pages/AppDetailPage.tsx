@@ -21,6 +21,7 @@ import { Link, useParams } from 'react-router-dom';
 import { publicApi } from '../api/publicApi';
 import { AppCard } from '../components/AppCard';
 import { AppIcon } from '../components/AppIcon';
+import { MarkdownContent } from '../components/MarkdownContent';
 import { PlatformBadges } from '../components/PlatformBadges';
 import { ScreenshotGallery } from '../components/ScreenshotGallery';
 import { SeoHead } from '../components/SeoHead';
@@ -447,8 +448,8 @@ export default function AppDetailPage() {
               <h2 id="about-heading" className="text-lg font-semibold text-[var(--text-primary)]">
                 About this application
               </h2>
-              <div className="glass-panel whitespace-pre-line rounded-2xl p-5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                {app.detailedDescription}
+              <div className="glass-panel rounded-3xl p-4 sm:p-5">
+                <MarkdownContent content={app.detailedDescription} />
               </div>
             </section>
           )}
@@ -460,13 +461,13 @@ export default function AppDetailPage() {
               </h2>
 
               {currentVersion && (
-                <div className="glass-panel rounded-2xl p-5">
+                <div className="glass-panel rounded-3xl p-4 sm:p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-sm font-semibold text-[var(--text-primary)]">
                         v{currentVersion.versionNumber}
                       </span>
-                      <span className="rounded-md bg-cyan-500/15 px-2 py-0.5 text-xs font-medium text-cyan-800 dark:text-cyan-200">
+                      <span className="rounded-full bg-cyan-500/15 px-2.5 py-0.5 text-xs font-medium text-cyan-800 dark:text-cyan-200">
                         Latest
                       </span>
                       {currentVersion.releaseName && (
@@ -480,15 +481,13 @@ export default function AppDetailPage() {
                     </span>
                   </div>
                   {currentVersion.releaseNotes && (
-                    <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {currentVersion.releaseNotes}
-                    </p>
+                    <MarkdownContent content={currentVersion.releaseNotes} className="mt-3" />
                   )}
                 </div>
               )}
 
               {previousVersions.length > 0 && (
-                <div className="glass-panel overflow-hidden rounded-2xl">
+                <div className="glass-panel overflow-hidden rounded-3xl">
                   <button
                     type="button"
                     onClick={() => setShowAllVersions((v) => !v)}
@@ -522,9 +521,7 @@ export default function AppDetailPage() {
                             </span>
                           </div>
                           {ver.releaseNotes && (
-                            <p className="whitespace-pre-line text-xs text-[var(--text-secondary)]">
-                              {ver.releaseNotes}
-                            </p>
+                            <MarkdownContent content={ver.releaseNotes} compact />
                           )}
                           {ver.assets.length > 0 && (
                             <div className="flex flex-wrap gap-2 pt-1">

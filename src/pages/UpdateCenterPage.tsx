@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { publicApi } from '../api/publicApi';
 import { SeoHead } from '../components/SeoHead';
+import { MarkdownContent } from '../components/MarkdownContent';
 import { EmptyState, ErrorState, LoadingSkeletonGrid } from '../components/StateViews';
 import type { ApplicationType } from '../types/api';
 import { formatAppTypeLabel, formatDateTime } from '../utils/format';
@@ -165,9 +166,7 @@ export default function UpdateCenterPage() {
                   </p>
 
                   {item.releaseNotes ? (
-                    <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {item.releaseNotes}
-                    </p>
+                    <MarkdownContent content={item.releaseNotes} className="pt-1" />
                   ) : item.webDeployment.live ? (
                     <p className="text-sm text-[var(--text-secondary)]">
                       Confirmed production deployment live.
@@ -175,11 +174,11 @@ export default function UpdateCenterPage() {
                   ) : null}
                 </div>
 
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                <div className="flex shrink-0 flex-wrap items-center gap-2 pt-1 sm:pt-0">
                   {hasAssets && (
                     <Link
                       to={`/apps/${item.slug}`}
-                      className="liquid-btn-primary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+                      className="liquid-btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
                     >
                       <Download className="h-3.5 w-3.5" aria-hidden="true" />
                       Download
@@ -190,7 +189,7 @@ export default function UpdateCenterPage() {
                       href={webUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="liquid-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+                      className="liquid-btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
                     >
                       Open Website
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

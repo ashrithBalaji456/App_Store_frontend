@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { AppCard } from '../components/AppCard';
 import { FeaturedSpotlight } from '../components/FeaturedSpotlight';
 import { GlassSelect } from '../components/GlassSelect';
+import { MarkdownContent } from '../components/MarkdownContent';
 import { ErrorState } from '../components/StateViews';
 import { LibraryProvider, useLibrary } from '../context/LibraryContext';
 import { ToastProvider } from '../context/ToastContext';
@@ -241,5 +242,27 @@ describe('FeaturedSpotlight', () => {
 
     fireEvent.click(screen.getByRole('tab', { name: /show featured application 1/i }));
     expect(screen.getByText('1 / 2')).toBeInTheDocument();
+  });
+});
+
+describe('MarkdownContent', () => {
+  it('renders headings, nested bullets, bold text, inline code, and ordered lists cleanly without raw markers', () => {
+    const sample = [
+      '## Daily Planner v1.0.3',
+      '### Highlights',
+      '- **Native Android App** with `POST_NOTIFICATIONS` support.',
+      '  - Displays **Priority** (`HIGH` / `LOW`).',
+      '### Download & Install',
+      '1. Download `app-debug.apk` from **Assets** below.',
+    ].join('\n');
+
+    render(<MarkdownContent content={sample} />);
+
+    expect(screen.getByText('Daily Planner v1.0.3')).toBeInTheDocument();
+    expect(screen.getByText('Highlights')).toBeInTheDocument();
+    expect(screen.getByText('Native Android App').tagName).toBe('STRONG');
+    expect(screen.getByText('POST_NOTIFICATIONS').tagName).toBe('CODE');
+    expect(screen.getByText('app-debug.apk').tagName).toBe('CODE');
+    expect(screen.queryByText(/##|###|\*\*/)).not.toBeInTheDocument();
   });
 });
