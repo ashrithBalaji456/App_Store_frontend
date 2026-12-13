@@ -212,6 +212,24 @@ export default function AppDetailPage() {
                     v{app.currentPublishedVersion}
                   </span>
                 )}
+                {app.tags
+                  ?.filter((t) => t.toLowerCase().startsWith('developed-by-'))
+                  .map((tag) => {
+                    const author = tag
+                      .slice('developed-by-'.length)
+                      .split('-')
+                      .filter(Boolean)
+                      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+                      .join(' ');
+                    return (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-emerald-500/35 bg-emerald-500/12 px-3 py-0.5 text-xs font-semibold text-emerald-800 dark:text-emerald-200"
+                      >
+                        Developed by {author}
+                      </span>
+                    );
+                  })}
               </div>
 
               <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[var(--text-muted)] sm:text-sm">
@@ -641,14 +659,21 @@ export default function AppDetailPage() {
 
             {app.tags && app.tags.length > 0 && (
               <div className="flex flex-wrap gap-1.5 pt-2">
-                {app.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-lg bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
-                  >
-                    #{tag}
-                  </span>
-                ))}
+                {app.tags.map((tag) => {
+                  const isContributor = tag.toLowerCase().startsWith('developed-by-');
+                  return (
+                    <span
+                      key={tag}
+                      className={
+                        isContributor
+                          ? 'rounded-lg border border-emerald-500/35 bg-emerald-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 dark:text-emerald-200'
+                          : 'rounded-lg bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]'
+                      }
+                    >
+                      #{tag}
+                    </span>
+                  );
+                })}
               </div>
             )}
           </div>
