@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, CheckCircle2, Download, FileEdit, Layers, Plus, XCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Download, FileEdit, Layers, Plus, Users, XCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { adminApi } from '../../api/adminApi';
 import { SeoHead } from '../../components/SeoHead';
@@ -65,7 +65,7 @@ export default function AdminDashboardPage() {
       {statsQuery.isError ? (
         <ErrorState message={(statsQuery.error as Error).message} onRetry={() => statsQuery.refetch()} />
       ) : (
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
           <StatCard
             label="Published Apps"
             value={stats?.publishedApplications ?? 0}
@@ -83,6 +83,12 @@ export default function AdminDashboardPage() {
             value={stats?.totalDownloads ?? 0}
             sub={`${stats?.totalAssets ?? 0} downloadable assets`}
             icon={<Download className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />}
+          />
+          <StatCard
+            label="Website Users"
+            value={stats?.totalWebsiteVisits ?? 0}
+            sub="Total website open clicks"
+            icon={<Users className="h-4 w-4 text-sky-600 dark:text-sky-400" />}
           />
           <StatCard
             label="Versions & Deploys"

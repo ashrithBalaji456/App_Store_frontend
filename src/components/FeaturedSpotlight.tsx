@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Users,
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -13,6 +14,7 @@ import { useLibrary } from '../context/LibraryContext';
 import { useToast } from '../context/ToastContext';
 import type { PublicApplicationSummary } from '../types/api';
 import { formatAppTypeLabel, getAppAvailabilityLabel } from '../utils/format';
+import { trackWebsiteVisit } from '../utils/websiteVisit';
 import { AppIcon } from './AppIcon';
 import { PlatformBadges } from './PlatformBadges';
 
@@ -218,6 +220,13 @@ export function FeaturedSpotlight({ apps }: { apps: PublicApplicationSummary[] }
                             Live Deployment
                           </span>
                         )}
+                        {featuredApp.productionWebsiteUrl && (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-edge)] bg-[var(--bg-subtle)] px-2.5 py-0.5 tabular-nums text-xs font-medium text-[var(--text-secondary)]">
+                            <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                            {(featuredApp.websiteVisits ?? 0).toLocaleString()}{' '}
+                            {(featuredApp.websiteVisits ?? 0) === 1 ? 'user' : 'users'}
+                          </span>
+                        )}
                       </div>
 
                       <p className="mt-1 text-xs font-medium text-[var(--text-muted)] sm:text-sm">
@@ -260,7 +269,10 @@ export function FeaturedSpotlight({ apps }: { apps: PublicApplicationSummary[] }
                         href={featuredApp.productionWebsiteUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          trackWebsiteVisit(featuredApp.slug);
+                        }}
                         className="liquid-btn-secondary inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold"
                       >
                         Open Website

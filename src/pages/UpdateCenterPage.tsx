@@ -8,6 +8,7 @@ import { MarkdownContent } from '../components/MarkdownContent';
 import { EmptyState, ErrorState, LoadingSkeletonGrid } from '../components/StateViews';
 import type { ApplicationType } from '../types/api';
 import { formatAppTypeLabel, formatDateTime } from '../utils/format';
+import { trackWebsiteVisit } from '../utils/websiteVisit';
 
 type UpdateFilter = 'ALL' | 'ANDROID' | 'WEB' | 'DESKTOP';
 
@@ -189,6 +190,7 @@ export default function UpdateCenterPage() {
                       href={webUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackWebsiteVisit(item.slug)}
                       className="liquid-btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
                     >
                       Open Website

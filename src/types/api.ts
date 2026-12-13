@@ -111,6 +111,7 @@ export interface PublicApplicationSummary {
   lastDeploymentStatus?: string;
   lastDeployedAt?: string;
   totalDownloads: number;
+  websiteVisits?: number;
   publishedAt?: string;
 }
 
@@ -139,6 +140,7 @@ export interface PublicApplicationDetail {
   lastDeploymentUrl?: string;
   lastDeploymentStatus?: string;
   totalDownloads: number;
+  websiteVisits?: number;
   publishedAt?: string;
   updatedAt: string;
   screenshots: ScreenshotResponse[];
@@ -175,6 +177,7 @@ export interface AdminApplicationResponse {
   lastDeploymentUrl?: string;
   lastDeploymentStatus?: string;
   totalDownloads: number;
+  websiteVisits?: number;
   createdAt: string;
   updatedAt: string;
   publishedAt?: string;
@@ -359,6 +362,13 @@ export interface DownloadLinkResponse {
   downloadUrl: string;
 }
 
+export interface WebsiteVisitResponse {
+  applicationId: string;
+  slug: string;
+  productionWebsiteUrl: string;
+  websiteVisits: number;
+}
+
 export interface DownloadStatsResponse {
   applicationId?: string;
   totalDownloads: number;
@@ -385,6 +395,7 @@ export interface DashboardStatsResponse {
   totalVersions: number;
   totalAssets: number;
   totalDownloads: number;
+  totalWebsiteVisits?: number;
   totalCategories: number;
   totalDeployments: number;
 }

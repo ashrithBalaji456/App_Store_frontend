@@ -13,6 +13,7 @@ import type {
   PublicDeploymentStatusResponse,
   ScreenshotResponse,
   VersionResponse,
+  WebsiteVisitResponse,
 } from '../types/api';
 
 export interface PublicAppsQuery {
@@ -118,4 +119,21 @@ export const publicApi = {
         },
       }
     ),
+
+  recordWebsiteVisit: async (slug: string): Promise<WebsiteVisitResponse> => {
+    const res = await fetch(
+      `${API_BASE_URL}/api/v1/public/apps/${encodeURIComponent(slug)}/website/visit`,
+      {
+        method: 'POST',
+        keepalive: true,
+        headers: {
+          'X-Anonymous-Session': getAnonymousSessionId(),
+        },
+      }
+    );
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    return (await res.json()) as WebsiteVisitResponse;
+  },
 };

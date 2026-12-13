@@ -15,6 +15,7 @@ import {
   Info,
   Share2,
   Smartphone,
+  Users,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -37,6 +38,7 @@ import {
   formatPlatformLabel,
   getDisplayAssetFileName,
 } from '../utils/format';
+import { trackWebsiteVisit } from '../utils/websiteVisit';
 
 export default function AppDetailPage() {
   const { slug = '' } = useParams<{ slug: string }>();
@@ -251,6 +253,16 @@ export default function AppDetailPage() {
                     <span className="tabular-nums">{app.totalDownloads.toLocaleString()} downloads</span>
                   </>
                 )}
+                {app.productionWebsiteUrl && (
+                  <>
+                    <span>·</span>
+                    <span className="inline-flex items-center gap-1 tabular-nums text-[var(--text-secondary)]">
+                      <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                      {(app.websiteVisits ?? 0).toLocaleString()} website{' '}
+                      {(app.websiteVisits ?? 0) === 1 ? 'user' : 'users'}
+                    </span>
+                  </>
+                )}
               </div>
 
               {app.shortDescription && (
@@ -286,6 +298,7 @@ export default function AppDetailPage() {
                 href={app.productionWebsiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWebsiteVisit(app.slug)}
                 className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold ${
                   primaryAsset ? 'liquid-btn-secondary' : 'liquid-btn-primary col-span-2 sm:col-span-1'
                 }`}
@@ -606,6 +619,7 @@ export default function AppDetailPage() {
                   href={app.productionWebsiteUrl ?? deployment?.deploymentUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWebsiteVisit(app.slug)}
                   className="liquid-btn-secondary inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold"
                 >
                   Open Website

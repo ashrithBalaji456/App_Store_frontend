@@ -116,6 +116,37 @@ describe('AppCard', () => {
     expect(screen.getByText('v1.2.0')).toBeInTheDocument();
     expect(screen.getByText('Get')).toBeInTheDocument();
   });
+
+  it('displays website users count for applications with a production website URL', () => {
+    const webApp: PublicApplicationSummary = {
+      id: '3',
+      name: 'UptimeNest',
+      slug: 'uptimenest',
+      shortDescription: 'Website uptime monitor.',
+      tags: ['developed-by-shashank'],
+      supportedPlatforms: ['WEB'],
+      applicationType: 'WEB_APPLICATION',
+      featured: true,
+      androidDownloadAvailable: false,
+      windowsDownloadAvailable: false,
+      otherDownloadAvailable: false,
+      productionWebsiteUrl: 'https://pingpilot-frontend.pingpilot-api.workers.dev/',
+      totalDownloads: 0,
+      websiteVisits: 48,
+    };
+
+    render(
+      <MemoryRouter>
+        <AppCard app={webApp} />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('48 users')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /open/i })).toHaveAttribute(
+      'href',
+      'https://pingpilot-frontend.pingpilot-api.workers.dev/'
+    );
+  });
 });
 
 describe('LibraryContext', () => {

@@ -1,7 +1,8 @@
-import { ArrowUpRight, CheckCircle2, Download } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Download, Users } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { PublicApplicationSummary } from '../types/api';
 import { formatAppTypeLabel, getAppAvailabilityLabel } from '../utils/format';
+import { trackWebsiteVisit } from '../utils/websiteVisit';
 import { AppIcon } from './AppIcon';
 import { PlatformBadges } from './PlatformBadges';
 
@@ -55,7 +56,7 @@ export function AppCard({ app }: { app: PublicApplicationSummary }) {
       </div>
 
       <div className="mt-5 flex items-center justify-between gap-2 border-t border-[var(--border-edge)] pt-3.5">
-        <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
           {isLiveWeb ? (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-700 dark:text-emerald-300">
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -63,6 +64,12 @@ export function AppCard({ app }: { app: PublicApplicationSummary }) {
             </span>
           ) : (
             <span>{availability}</span>
+          )}
+          {app.productionWebsiteUrl && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-subtle)] px-2 py-0.5 tabular-nums text-[11px] text-[var(--text-secondary)]">
+              <Users className="h-3 w-3" aria-hidden="true" />
+              {(app.websiteVisits ?? 0).toLocaleString()} {(app.websiteVisits ?? 0) === 1 ? 'user' : 'users'}
+            </span>
           )}
         </div>
 
@@ -72,7 +79,10 @@ export function AppCard({ app }: { app: PublicApplicationSummary }) {
               href={app.productionWebsiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.stopPropagation();
+                trackWebsiteVisit(app.slug);
+              }}
               className="liquid-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold"
             >
               Open

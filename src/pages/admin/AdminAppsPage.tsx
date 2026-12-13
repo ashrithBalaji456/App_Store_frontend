@@ -148,6 +148,7 @@ export default function AdminAppsPage() {
                 <th className="px-4 py-3 font-medium">Status</th>
                 <th className="px-4 py-3 font-medium">Published Ver</th>
                 <th className="px-4 py-3 font-medium">Downloads</th>
+                <th className="px-4 py-3 font-medium">Web Users</th>
                 <th className="px-4 py-3 font-medium">Updated</th>
                 <th className="px-4 py-3 text-right font-medium">Actions</th>
               </tr>
@@ -189,6 +190,9 @@ export default function AdminAppsPage() {
                   </td>
                   <td className="px-4 py-3 tabular-nums text-xs">
                     {app.totalDownloads.toLocaleString()}
+                  </td>
+                  <td className="px-4 py-3 tabular-nums text-xs">
+                    {app.productionWebsiteUrl ? (app.websiteVisits ?? 0).toLocaleString() : '—'}
                   </td>
                   <td className="px-4 py-3 text-xs text-[var(--text-muted)]">
                     {formatDate(app.updatedAt)}
