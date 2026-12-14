@@ -35,7 +35,7 @@ export function StoreLayout() {
   };
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-200 ${
+    `shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm font-medium transition-all duration-200 lg:px-3.5 ${
       isActive
         ? 'bg-cyan-500/15 text-cyan-800 ring-1 ring-cyan-500/35 dark:bg-white/12 dark:text-white dark:ring-white/20'
         : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
@@ -55,8 +55,8 @@ export function StoreLayout() {
       {/* Top Editorial Motion Floating Navigation */}
       <header className="sticky top-0 z-40 px-3 pt-2.5 sm:px-6 sm:pt-3">
         <div className="glass-panel-strong mx-auto flex h-14 max-w-[1680px] items-center justify-between gap-2 rounded-full px-3 shadow-lg shadow-black/15 dark:shadow-black/50 sm:gap-3 sm:px-5">
-          <div className="flex min-w-0 items-center gap-4 sm:gap-5">
-            <Link to="/" className="group flex min-w-0 items-center gap-2 focus-visible:rounded-lg sm:gap-2.5">
+          <div className="flex min-w-0 items-center gap-3 lg:gap-5">
+            <Link to="/" className="group flex shrink-0 items-center gap-2 focus-visible:rounded-lg sm:gap-2.5">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 via-indigo-600 to-fuchsia-600 shadow-md shadow-indigo-500/30 transition-transform group-hover:scale-105 sm:h-9 sm:w-9">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -71,12 +71,12 @@ export function StoreLayout() {
                   />
                 </svg>
               </div>
-              <span className="truncate bg-gradient-to-r from-slate-900 via-indigo-900 to-cyan-800 bg-clip-text text-[15px] font-bold tracking-tight text-transparent dark:from-white dark:via-cyan-200 dark:to-indigo-200 sm:text-base">
+              <span className="whitespace-nowrap bg-gradient-to-r from-slate-900 via-indigo-900 to-cyan-800 bg-clip-text text-[15px] font-bold tracking-tight text-transparent dark:from-white dark:via-cyan-200 dark:to-indigo-200 sm:text-base">
                 {APP_NAME}
               </span>
             </Link>
 
-            <nav aria-label="Primary" className="hidden items-center gap-1 rounded-full bg-[var(--bg-subtle)] p-1 md:flex">
+            <nav aria-label="Primary" className="hidden shrink-0 items-center gap-0.5 rounded-full bg-[var(--bg-subtle)] p-1 md:flex lg:gap-1">
               <NavLink to="/" end className={navLinkClass}>
                 Home
               </NavLink>
@@ -95,9 +95,9 @@ export function StoreLayout() {
             </nav>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             {/* Desktop Search */}
-            <form onSubmit={handleSearchSubmit} className="relative hidden sm:block">
+            <form onSubmit={handleSearchSubmit} className="relative hidden lg:block">
               <Search
                 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
                 aria-hidden="true"
@@ -108,16 +108,16 @@ export function StoreLayout() {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search apps..."
                 aria-label="Search applications"
-                className="glass-input h-9 w-48 rounded-full pl-9 pr-3.5 text-sm placeholder:text-[var(--text-muted)] lg:w-60"
+                className="glass-input h-9 w-44 rounded-full pl-9 pr-3.5 text-sm placeholder:text-[var(--text-muted)] xl:w-60"
               />
             </form>
 
-            {/* Mobile Search Button */}
+            {/* Compact / Tablet Search Button */}
             <button
               type="button"
               onClick={() => setMobileSearchOpen((v) => !v)}
               aria-label={mobileSearchOpen ? 'Close search' : 'Open search'}
-              className="liquid-btn-secondary inline-flex h-9 w-9 items-center justify-center rounded-full sm:hidden"
+              className="liquid-btn-secondary inline-flex h-9 w-9 items-center justify-center rounded-full lg:hidden"
             >
               {mobileSearchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
             </button>
@@ -145,9 +145,9 @@ export function StoreLayout() {
           </div>
         </div>
 
-        {/* Mobile Expandable Search */}
+        {/* Mobile & Tablet Expandable Search */}
         {mobileSearchOpen && (
-          <div className="glass-panel-strong mx-auto mt-2 max-w-[1680px] rounded-2xl px-3.5 py-2.5 shadow-lg sm:hidden">
+          <div className="glass-panel-strong mx-auto mt-2 max-w-[1680px] rounded-2xl px-3.5 py-2.5 shadow-lg lg:hidden">
             <form onSubmit={handleSearchSubmit} className="flex gap-2">
               <input
                 type="search"
