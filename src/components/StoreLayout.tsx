@@ -57,20 +57,12 @@ export function StoreLayout() {
         <div className="glass-panel-strong mx-auto flex h-14 max-w-[1680px] items-center justify-between gap-2 rounded-full px-3 shadow-lg shadow-black/15 dark:shadow-black/50 sm:gap-3 sm:px-5">
           <div className="flex min-w-0 items-center gap-3 lg:gap-5">
             <Link to="/" className="group flex shrink-0 items-center gap-2 focus-visible:rounded-lg sm:gap-2.5">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 via-indigo-600 to-fuchsia-600 shadow-md shadow-indigo-500/30 transition-transform group-hover:scale-105 sm:h-9 sm:w-9">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 36 36"
-                  fill="none"
-                  className="h-5 w-5 shrink-0 sm:h-6 sm:w-6"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M18 7L27 27H22.4L20.5 22.5H15.5L13.6 27H9L18 7ZM16.8 18.8H19.2L18 15.6L16.8 18.8Z"
-                    fill="#FFFFFF"
-                  />
-                </svg>
-              </div>
+              <img
+                src="/favicon.svg"
+                alt=""
+                aria-hidden="true"
+                className="h-8 w-8 shrink-0 rounded-xl shadow-md shadow-indigo-500/30 transition-transform group-hover:scale-105 sm:h-9 sm:w-9"
+              />
               <span className="whitespace-nowrap bg-gradient-to-r from-slate-900 via-indigo-900 to-cyan-800 bg-clip-text text-[15px] font-bold tracking-tight text-transparent dark:from-white dark:via-cyan-200 dark:to-indigo-200 sm:text-base">
                 {APP_NAME}
               </span>

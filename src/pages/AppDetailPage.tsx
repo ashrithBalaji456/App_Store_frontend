@@ -491,47 +491,37 @@ export default function AppDetailPage() {
             </section>
           )}
 
-          {versions.length > 0 && (
+          {versions.length > 0 && currentVersion && (
             <section aria-labelledby="versions-heading" className="space-y-3">
               <h2 id="versions-heading" className="text-lg font-semibold text-[var(--text-primary)]">
-                Version History & Release Notes
+                Version
               </h2>
 
-              {currentVersion && (
-                <div className="glass-panel rounded-3xl p-4 sm:p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-sm font-semibold text-[var(--text-primary)]">
-                        v{currentVersion.versionNumber}
-                      </span>
-                      <span className="rounded-full bg-cyan-500/15 px-2.5 py-0.5 text-xs font-medium text-cyan-800 dark:text-cyan-200">
-                        Latest
-                      </span>
-                      {currentVersion.releaseName && (
-                        <span className="text-sm text-[var(--text-secondary)]">
-                          {currentVersion.releaseName}
-                        </span>
-                      )}
-                    </div>
-                    <span className="text-xs text-[var(--text-muted)]">
-                      {formatDate(currentVersion.publishedAt ?? currentVersion.releaseDate)}
-                    </span>
-                  </div>
-                  {currentVersion.releaseNotes && (
-                    <MarkdownContent content={currentVersion.releaseNotes} className="mt-3" />
-                  )}
+              <div className="glass-panel flex flex-wrap items-center justify-between gap-2 rounded-2xl p-4 sm:px-5">
+                <div className="flex items-center gap-2.5">
+                  <span className="font-mono text-sm font-semibold text-[var(--text-primary)]">
+                    v{currentVersion.versionNumber}
+                  </span>
+                  <span className="rounded-full bg-cyan-500/15 px-2.5 py-0.5 text-xs font-medium text-cyan-800 dark:text-cyan-200">
+                    Current
+                  </span>
                 </div>
-              )}
+                <span className="text-xs text-[var(--text-muted)]">
+                  Updated {formatDate(currentVersion.publishedAt ?? currentVersion.releaseDate ?? app.updatedAt)}
+                </span>
+              </div>
 
-              {previousVersions.length > 0 && (
-                <div className="glass-panel overflow-hidden rounded-3xl">
+              {previousVersions.some((ver) => ver.assets.length > 0) && (
+                <div className="glass-panel overflow-hidden rounded-2xl">
                   <button
                     type="button"
                     onClick={() => setShowAllVersions((v) => !v)}
                     aria-expanded={showAllVersions}
                     className="flex w-full items-center justify-between px-4 py-3 text-sm font-medium text-[var(--text-primary)]"
                   >
-                    <span>Previous versions ({previousVersions.length})</span>
+                    <span>
+                      Previous downloadable versions ({previousVersions.filter((ver) => ver.assets.length > 0).length})
+                    </span>
                     {showAllVersions ? (
                       <ChevronUp className="h-4 w-4 text-[var(--text-muted)]" />
                     ) : (
@@ -540,27 +530,18 @@ export default function AppDetailPage() {
                   </button>
                   {showAllVersions && (
                     <div className="divide-y divide-[var(--border-edge)] border-t border-[var(--border-edge)]">
-                      {previousVersions.map((ver) => (
-                        <div key={ver.id} className="space-y-2 p-4">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex items-center gap-2">
+                      {previousVersions
+                        .filter((ver) => ver.assets.length > 0)
+                        .map((ver) => (
+                          <div key={ver.id} className="space-y-2 p-4">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
                               <span className="font-mono text-sm font-medium text-[var(--text-primary)]">
                                 v{ver.versionNumber}
                               </span>
-                              {ver.releaseName && (
-                                <span className="text-xs text-[var(--text-secondary)]">
-                                  {ver.releaseName}
-                                </span>
-                              )}
+                              <span className="text-xs text-[var(--text-muted)]">
+                                Updated {formatDate(ver.publishedAt ?? ver.releaseDate)}
+                              </span>
                             </div>
-                            <span className="text-xs text-[var(--text-muted)]">
-                              {formatDate(ver.publishedAt ?? ver.releaseDate)}
-                            </span>
-                          </div>
-                          {ver.releaseNotes && (
-                            <MarkdownContent content={ver.releaseNotes} compact />
-                          )}
-                          {ver.assets.length > 0 && (
                             <div className="flex flex-wrap gap-2 pt-1">
                               {ver.assets.map((asset) => (
                                 <button
@@ -574,9 +555,8 @@ export default function AppDetailPage() {
                                 </button>
                               ))}
                             </div>
-                          )}
-                        </div>
-                      ))}
+                          </div>
+                        ))}
                     </div>
                   )}
                 </div>

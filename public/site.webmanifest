@@ -1,0 +1,32 @@
+{
+  "name": "Ashrith_Store",
+  "short_name": "Ashrith_Store",
+  "description": "Discover, download, and update Android, Web, Desktop, and Full-Stack applications.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060b16",
+  "theme_color": "#060b16",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-4k.png",
+      "sizes": "2160x2160",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

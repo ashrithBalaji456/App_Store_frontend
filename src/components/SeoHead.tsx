@@ -31,9 +31,9 @@ export function SeoHead({ title, description, path = '', imageUrl, jsonLd }: Seo
     upsertMeta('property', 'og:title', fullTitle);
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:url', canonicalUrl);
-    if (imageUrl) {
-      upsertMeta('property', 'og:image', imageUrl);
-    }
+    const resolvedImage = imageUrl || `${SITE_URL}/og-banner-4k.png`;
+    upsertMeta('property', 'og:image', resolvedImage);
+    upsertMeta('name', 'twitter:image', resolvedImage);
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
